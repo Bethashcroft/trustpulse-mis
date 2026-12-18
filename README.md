@@ -1,5 +1,7 @@
 # TrustPulse — Multi-Academy Trust (MAT) Attendance & Behaviour MIS
 
+**[Try the live interactive demo &rarr;](https://bethashcroft.github.io/trustpulse-mis/)**
+
 A full-stack **.NET 10 + React/TypeScript + PostgreSQL** Management Information System vertical slice for a fictional UK Multi-Academy Trust (**Thames Valley Academies Trust**: *Oakwood Academy*, *Brampton High*, and *Riverside College*).
 
 Built to demonstrate production-minded full-stack .NET engineering: server-enforced multi-school/class RBAC, UK DfE attendance register bulk upserts, behaviour & safeguarding incident workflows, atomic audit logging, SQL-aggregated persistent-absence analytics, and real PostgreSQL integration tests via Testcontainers.

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { api, ApiError } from '../api';
+import { api, ApiError, IS_DEMO_MODE } from '../api';
 import type { DemoAccount, LoginResponse } from '../types';
 
 const DEMO_PASSWORD = 'TrustPulse2026!';
@@ -148,6 +148,19 @@ export function LoginView({ onSuccess, sessionMessage }: LoginViewProps) {
               {loading ? 'Signing in…' : 'Sign in to TrustPulse'}
             </button>
           </form>
+
+          {IS_DEMO_MODE && (
+            <p className="login-demo-footnote">
+              Running in interactive browser demo mode.{' '}
+              <a
+                href="https://github.com/Bethashcroft/trustpulse-mis"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Inspect the .NET 10 + PostgreSQL backend on GitHub &rarr;
+              </a>
+            </p>
+          )}
         </section>
       </div>
     </div>

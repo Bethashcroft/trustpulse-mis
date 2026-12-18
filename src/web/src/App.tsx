@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api, setUnauthorizedHandler } from './api';
+import { api, IS_DEMO_MODE, setUnauthorizedHandler } from './api';
 import { AuditView } from './components/AuditView';
 import { DashboardView } from './components/DashboardView';
 import { IncidentsView } from './components/IncidentsView';
@@ -158,6 +158,21 @@ export function App() {
       </aside>
 
       <div className="main-area">
+        {IS_DEMO_MODE && (
+          <div className="demo-ribbon">
+            <span>
+              Interactive browser demo (seeded data &middot; resets on page refresh) &mdash; full
+              .NET 10 + PostgreSQL + Testcontainers backend in the repo.
+            </span>
+            <a
+              href="https://github.com/Bethashcroft/trustpulse-mis"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View source on GitHub &rarr;
+            </a>
+          </div>
+        )}
         <header className="topbar">
           <div className="topbar-title">
             <h2>{tabMeta[activeTab].title}</h2>

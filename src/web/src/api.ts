@@ -1,3 +1,5 @@
+import { ApiError } from './apiError';
+import { demoApi } from './demoApi';
 import type {
   AnalyticsSummary,
   AttendanceCodeDefinition,
@@ -18,20 +20,13 @@ import type {
 } from './types';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
+export const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
+export { ApiError };
 
 let unauthorizedHandler: (() => void) | null = null;
 
 export function setUnauthorizedHandler(handler: (() => void) | null) {
   unauthorizedHandler = handler;
-}
-
-export class ApiError extends Error {
-  status: number;
-
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
 }
 
 async function request<T>(
@@ -71,7 +66,7 @@ async function request<T>(
   return (await res.json()) as T;
 }
 
-export const api = {
+const httpApi = {
   getDemoAccounts: () => request<DemoAccount[]>('/api/auth/demo-accounts', null),
 
   login: (email: string, password: string) =>
@@ -173,3 +168,5 @@ export const api = {
     return request<AuditEvent[]>(`/api/audit-events?${query.toString()}`, token);
   },
 };
+
+export const api = IS_DEMO_MODE ? demoApi : httpApi;

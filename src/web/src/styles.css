@@ -284,6 +284,40 @@ textarea {
   min-width: 0;
 }
 
+.demo-ribbon {
+  background: #0f2942;
+  color: #e2e8f0;
+  padding: 8px 28px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.demo-ribbon a,
+.login-demo-footnote a {
+  color: #5eead4;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.demo-ribbon a:hover,
+.login-demo-footnote a:hover {
+  text-decoration: underline;
+}
+
+.login-demo-footnote {
+  margin: 18px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.login-demo-footnote a {
+  color: var(--accent-teal);
+}
+
 .topbar {
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
