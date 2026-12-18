@@ -1,0 +1,13 @@
+.git
+**/bin
+**/obj
+**/node_modules
+src/web/dist
+src/web/.vite
+tests
+TestResults
+coverage
+*.user
+*.suo
+.vs
+.vscode
