@@ -56,24 +56,26 @@ builder.Services.AddCors(options =>
     });
 });
 
-var useInMemory = string.Equals(
-    builder.Configuration["Database:Provider"],
-    "InMemory",
-    StringComparison.OrdinalIgnoreCase);
-
-if (useInMemory)
+builder.Services.AddDbContext<AppDbContext>((sp, options) =>
 {
-    builder.Services.AddDbContext<AppDbContext>(options =>
-        options.UseInMemoryDatabase("TrustPulseLocalDemo"));
-}
-else
-{
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+    var config = sp.GetRequiredService<IConfiguration>();
+    var useInMemory = string.Equals(
+        config["Database:Provider"],
+        "InMemory",
+        StringComparison.OrdinalIgnoreCase);
 
-    builder.Services.AddDbContext<AppDbContext>(options =>
-        options.UseNpgsql(connectionString));
-}
+    if (useInMemory)
+    {
+        options.UseInMemoryDatabase("TrustPulseLocalDemo");
+    }
+    else
+    {
+        var connectionString = config.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+
+        options.UseNpgsql(connectionString);
+    }
+});
 
 builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddSingleton<TenantAccessService>();
